@@ -96,7 +96,7 @@ export default function RegisterPage() {
                 At least 6 characters, with one uppercase and one lowercase letter.
               </p>
             </div>
-            <Button type="submit" className="w-full" disabled={loading}>
+            <Button type="submit" className="w-full" isDisabled={loading}>
               {loading ? "Creating account..." : "Register"}
             </Button>
           </form>
