@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PasswordInput } from "@/components/ui/shared/password-input";
+import { GoogleButton } from "@/components/shared/google-button";
 
 import {
   Card,
@@ -85,7 +86,12 @@ export default function RegisterPage() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" name="email" type="email" placeholder="you@example.com" />
+              <Input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+              />
             </div>
             <div className="space-y-2">
               <Label htmlFor="image">Profile photo link (optional)</Label>
@@ -95,13 +101,21 @@ export default function RegisterPage() {
               <Label htmlFor="password">Password</Label>
               <PasswordInput id="password" name="password" />
               <p className="text-xs text-muted-foreground">
-                At least 6 characters, with one uppercase and one lowercase letter.
+                At least 6 characters, with one uppercase and one lowercase
+                letter.
               </p>
             </div>
             <Button type="submit" className="w-full" isDisabled={loading}>
               {loading ? "Creating account..." : "Register"}
             </Button>
           </form>
+          <div className="my-4 flex items-center gap-3 text-xs text-muted-foreground">
+            <span className="h-px flex-1 bg-border" />
+            or continue with
+            <span className="h-px flex-1 bg-border" />
+          </div>
+          <GoogleButton />
+
           <p className="mt-4 text-center text-sm text-muted-foreground">
             Already have an account?{" "}
             <Link href="/login" className="font-medium text-primary underline">
