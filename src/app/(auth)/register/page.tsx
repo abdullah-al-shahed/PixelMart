@@ -9,6 +9,8 @@ import { validatePassword } from "@/lib/validation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/ui/shared/password-input";
+
 import {
   Card,
   CardContent,
@@ -91,7 +93,7 @@ export default function RegisterPage() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
-              <Input id="password" name="password" type="password" />
+              <PasswordInput id="password" name="password" />
               <p className="text-xs text-muted-foreground">
                 At least 6 characters, with one uppercase and one lowercase letter.
               </p>
