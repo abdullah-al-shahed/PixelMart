@@ -43,10 +43,14 @@ export function Footer() {
           <h3 className="mb-3 text-sm font-semibold">Legal</h3>
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li>
-              <Link href="/privacy" className="hover:text-primary">Privacy Policy</Link>
+              <Link href="/privacy" className="hover:text-primary">
+                Privacy Policy
+              </Link>
             </li>
             <li>
-              <Link href="/terms" className="hover:text-primary">Terms &amp; Conditions</Link>
+              <Link href="/terms" className="hover:text-primary">
+                Terms &amp; Conditions
+              </Link>
             </li>
           </ul>
         </div>
@@ -54,9 +58,15 @@ export function Footer() {
         <div>
           <h3 className="mb-3 text-sm font-semibold">Contact</h3>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li className="flex items-center gap-2"><Mail className="size-4" /> support@pixelmart.com</li>
-            <li className="flex items-center gap-2"><Phone className="size-4" /> +880 1700 000000</li>
-            <li className="flex items-center gap-2"><MapPin className="size-4" /> Chattogram, Bangladesh</li>
+            <li className="flex items-center gap-2">
+              <Mail className="size-4" /> support@pixelmart.com
+            </li>
+            <li className="flex items-center gap-2">
+              <Phone className="size-4" /> +880 1700 000000
+            </li>
+            <li className="flex items-center gap-2">
+              <MapPin className="size-4" /> Chattogram, Bangladesh
+            </li>
           </ul>
           <a
             href="https://x.com"
@@ -65,7 +75,11 @@ export function Footer() {
             aria-label="X"
             className="mt-4 inline-flex size-9 items-center justify-center rounded-full border border-border hover:border-primary hover:text-primary"
           >
-            <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              className="size-4 fill-current"
+              aria-hidden="true"
+            >
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
             </svg>
           </a>

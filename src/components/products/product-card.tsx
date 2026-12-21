@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Button, buttonVariants } from "@/components/ui/button";
 import { RatingStars } from "@/components/shared/rating-stars";
 import { formatPrice } from "@/lib/format";
 import type { Product } from "@/types/product";
@@ -64,7 +63,7 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
           <Link
             href={`/products/${product._id}`}
-            className={buttonVariants({ size: "sm", variant: "outline" })}
+            className="inline-flex h-8 items-center justify-center rounded-md border border-input bg-background px-3 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
           >
             View Details
           </Link>
