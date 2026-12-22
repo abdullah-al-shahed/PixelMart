@@ -1,8 +1,12 @@
+import type { Metadata } from "next";
+import { Hero } from "@/components/home/hero";
+
+export const metadata: Metadata = {
+  title: "PixelMart | Digital Assets Marketplace",
+  description:
+    "Discover and buy website templates, UI kits, source code, graphics and e-books from independent creators.",
+};
+
 export default function HomePage() {
-  return (
-    <div className="mx-auto max-w-7xl px-4 py-20">
-      <h1 className="text-4xl font-bold">PixelMart</h1>
-      <p className="mt-2 text-muted-foreground">Home page coming next.</p>
-    </div>
-  );
+  return <Hero />;
 }
