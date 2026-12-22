@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { linkGhostSm, linkOutlineSm, linkPrimarySm } from "@/lib/button-styles";
 import {
   Boxes,
   LayoutDashboard,
@@ -13,7 +14,7 @@ import {
 } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { authClient } from "@/lib/auth-client";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -48,28 +49,20 @@ export function Navbar() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
-  const authArea = isPending ? null : user ? (
+    const authArea = isPending ? null : user ? (
     <>
-      <Link
-        href={dashboardHref}
-        onClick={() => setOpen(false)}
-        className={buttonVariants({ variant: "outline", size: "sm" })}
-      >
-        {role === "buyer" && (
-          <Link
-            href="/cart"
-            onClick={() => setOpen(false)}
-            className="relative inline-flex h-8 items-center justify-center gap-2 rounded-md px-3 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
-          >
-            <ShoppingCart className="size-4" />
-            Cart
-            {cart.length > 0 && (
-              <span className="ml-1 rounded-full bg-primary px-1.5 text-xs text-primary-foreground">
-                {cart.length}
-              </span>
-            )}
-          </Link>
-        )}
+      {role === "buyer" && (
+        <Link href="/cart" onClick={() => setOpen(false)} className={linkGhostSm}>
+          <ShoppingCart className="size-4" />
+          Cart
+          {cart.length > 0 && (
+            <span className="rounded-full bg-primary px-1.5 text-xs text-primary-foreground">
+              {cart.length}
+            </span>
+          )}
+        </Link>
+      )}
+      <Link href={dashboardHref} onClick={() => setOpen(false)} className={linkOutlineSm}>
         <LayoutDashboard className="size-4" />
         Dashboard
       </Link>
@@ -80,18 +73,10 @@ export function Navbar() {
     </>
   ) : (
     <>
-      <Link
-        href="/login"
-        onClick={() => setOpen(false)}
-        className={buttonVariants({ variant: "ghost", size: "sm" })}
-      >
+      <Link href="/login" onClick={() => setOpen(false)} className={linkGhostSm}>
         Login
       </Link>
-      <Link
-        href="/register"
-        onClick={() => setOpen(false)}
-        className={buttonVariants({ size: "sm" })}
-      >
+      <Link href="/register" onClick={() => setOpen(false)} className={linkPrimarySm}>
         Register
       </Link>
     </>
