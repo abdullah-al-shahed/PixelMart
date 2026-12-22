@@ -3,7 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Boxes, LayoutDashboard, LogOut, Menu, X } from "lucide-react";
+import {
+  Boxes,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  ShoppingCart,
+  X,
+} from "lucide-react";
+import { useCart } from "@/lib/cart";
 import { authClient } from "@/lib/auth-client";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -19,6 +27,7 @@ export function Navbar() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
   const [open, setOpen] = useState(false);
+  const cart = useCart();
 
   const user = session?.user;
   const role = (user?.role as string | undefined) ?? "buyer";
@@ -46,6 +55,21 @@ export function Navbar() {
         onClick={() => setOpen(false)}
         className={buttonVariants({ variant: "outline", size: "sm" })}
       >
+        {role === "buyer" && (
+          <Link
+            href="/cart"
+            onClick={() => setOpen(false)}
+            className="relative inline-flex h-8 items-center justify-center gap-2 rounded-md px-3 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+          >
+            <ShoppingCart className="size-4" />
+            Cart
+            {cart.length > 0 && (
+              <span className="ml-1 rounded-full bg-primary px-1.5 text-xs text-primary-foreground">
+                {cart.length}
+              </span>
+            )}
+          </Link>
+        )}
         <LayoutDashboard className="size-4" />
         Dashboard
       </Link>
