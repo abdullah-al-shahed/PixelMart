@@ -7,6 +7,7 @@ import { SortSelect } from "@/components/products/sort-select";
 import { publicGet } from "@/lib/public-api";
 import { PAGE_SIZE } from "@/constants/explore";
 import type { ProductListResponse } from "@/types/product";
+import { exploreGrid } from "@/lib/grid";
 
 export async function ProductResults({
   params,
@@ -59,7 +60,7 @@ export async function ProductResults({
           </Link>
         </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        <div className={exploreGrid}>
           {data.map((product) => (
             <ProductCard key={product._id} product={product} />
           ))}
