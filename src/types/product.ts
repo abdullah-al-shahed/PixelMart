@@ -22,6 +22,7 @@ export interface Product {
   reviewCount: number;
   createdAt: string;
   updatedAt: string;
+  rejectionReason?: string;
 }
 
 export interface Category {
