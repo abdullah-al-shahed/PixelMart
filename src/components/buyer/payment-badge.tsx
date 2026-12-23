@@ -5,6 +5,9 @@ const styles: Record<string, string> = {
   processing: "bg-accent text-primary",
   failed: "bg-destructive/10 text-destructive",
   cancelled: "bg-destructive/10 text-destructive",
+  active: "bg-chart-5/10 text-chart-5",
+  succeeded: "bg-chart-5/10 text-chart-5",
+  blocked: "bg-destructive/10 text-destructive",
 };
 
 export function PaymentBadge({ value }: { value: string }) {

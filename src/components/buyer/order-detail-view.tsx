@@ -9,15 +9,20 @@ import { PaymentBadge } from "@/components/buyer/payment-badge";
 import { DownloadButton } from "@/components/buyer/download-button";
 import { OrderSummary } from "@/components/cart/order-summary";
 import type { Order } from "@/types/order";
+import { TransactionCard } from "@/components/orders/transaction-card";
+import type { PaymentInfo } from "@/types/admin";
 
 export function OrderDetailView({ id }: { id: string }) {
   const { data, error, reload } = useApi<{ data: Order }>(`/orders/${id}`);
+  const payment = useApi<{ data: PaymentInfo | null }>(`/orders/${id}/payment`);
 
   if (error) {
     return (
       <div className="rounded-xl border border-border bg-card p-8 text-center">
         <p className="text-destructive">{error}</p>
-        <Button className="mt-4" onClick={reload}>Try again</Button>
+        <Button className="mt-4" onClick={reload}>
+          Try again
+        </Button>
       </div>
     );
   }
@@ -44,7 +49,13 @@ export function OrderDetailView({ id }: { id: string }) {
           {order.items.map((item) => (
             <div key={item.productId} className="flex items-center gap-4 p-4">
               <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-muted">
-                <Image src={item.thumbnail} alt="" fill sizes="64px" className="object-cover" />
+                <Image
+                  src={item.thumbnail}
+                  alt=""
+                  fill
+                  sizes="64px"
+                  className="object-cover"
+                />
               </div>
               <div className="min-w-0 flex-1">
                 <Link
@@ -58,9 +69,14 @@ export function OrderDetailView({ id }: { id: string }) {
                 </p>
               </div>
               <div className="flex flex-col items-end gap-2">
-                <span className="font-semibold">{formatPrice(item.finalPrice)}</span>
+                <span className="font-semibold">
+                  {formatPrice(item.finalPrice)}
+                </span>
                 {paid && (
-                  <DownloadButton orderId={order._id} productId={item.productId} />
+                  <DownloadButton
+                    orderId={order._id}
+                    productId={item.productId}
+                  />
                 )}
               </div>
             </div>
@@ -74,14 +90,17 @@ export function OrderDetailView({ id }: { id: string }) {
         )}
       </div>
 
-      <OrderSummary
-        count={order.items.length}
-        totals={{
-          subtotal: order.subtotal,
-          discount: order.discount,
-          total: order.total,
-        }}
-      />
+      <div className="space-y-4">
+        <OrderSummary
+          count={order.items.length}
+          totals={{
+            subtotal: order.subtotal,
+            discount: order.discount,
+            total: order.total,
+          }}
+        />
+        <TransactionCard payment={payment.data?.data ?? null} />
+      </div>
     </div>
   );
 }
