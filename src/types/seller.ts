@@ -1,3 +1,4 @@
+import type { Product } from "@/types/product";
 export type ApplicationStatus = "pending" | "approved" | "rejected";
 
 export interface SellerApplication {
@@ -10,4 +11,9 @@ export interface SellerApplication {
   submittedAt: string;
   reviewedAt?: string;
   reviewNote?: string;
+}
+export interface SellerProduct extends Product {
+  categoryId: string;
+  fileKey: string;
+  rejectionReason?: string;
 }
