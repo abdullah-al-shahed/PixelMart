@@ -30,3 +30,24 @@ export interface PaymentInfo {
   paidAt?: string;
   createdAt?: string;
 }
+export interface AdminStats {
+  users: { total: number; buyer: number; seller: number; admin: number };
+  products: { total: number; approved: number; pending: number };
+  orders: { paid: number; revenue: number; commission: number };
+  reviews: number;
+  pendingApplications: number;
+  monthly: { label: string; value: number }[];
+  topProducts: { productId: string; name: string; totalSales: number }[];
+}
+
+export interface AdminReview {
+  _id: string;
+  productId: string;
+  productName: string;
+  buyerName: string;
+  rating: number;
+  comment: string;
+  status: "visible" | "removed";
+  removedReason?: string;
+  createdAt: string;
+}
