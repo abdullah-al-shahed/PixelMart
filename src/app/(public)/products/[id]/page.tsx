@@ -9,13 +9,17 @@ import { RatingStars } from "@/components/shared/rating-stars";
 import { formatDate, formatPrice } from "@/lib/format";
 import { PublicApiError, publicGet } from "@/lib/public-api";
 import type { Product } from "@/types/product";
+import { ReviewsSection } from "@/components/reviews/reviews-section";
 
 const getProduct = cache(async (id: string): Promise<Product | null> => {
   try {
     const res = await publicGet<{ data: Product }>(`/products/${id}`);
     return res.data;
   } catch (err) {
-    if (err instanceof PublicApiError && (err.status === 404 || err.status === 400)) {
+    if (
+      err instanceof PublicApiError &&
+      (err.status === 404 || err.status === 400)
+    ) {
       return null;
     }
     throw err;
@@ -47,7 +51,8 @@ export default async function ProductDetailsPage({
   if (!product) notFound();
 
   const hasDiscount =
-    product.discountPrice !== undefined && product.discountPrice < product.price;
+    product.discountPrice !== undefined &&
+    product.discountPrice < product.price;
   const percentOff = hasDiscount
     ? Math.round(((product.price - product.finalPrice) / product.price) * 100)
     : 0;
@@ -67,9 +72,13 @@ export default async function ProductDetailsPage({
         aria-label="Breadcrumb"
         className="mb-6 flex flex-wrap items-center gap-1 text-sm text-muted-foreground"
       >
-        <Link href="/" className="hover:text-primary">Home</Link>
+        <Link href="/" className="hover:text-primary">
+          Home
+        </Link>
         <ChevronRight className="size-4" />
-        <Link href="/products" className="hover:text-primary">Explore</Link>
+        <Link href="/products" className="hover:text-primary">
+          Explore
+        </Link>
         <ChevronRight className="size-4" />
         <Link
           href={`/products?category=${product.categorySlug}`}
@@ -90,9 +99,14 @@ export default async function ProductDetailsPage({
             >
               {product.categoryName}
             </Link>
-            <h1 className="text-3xl font-bold tracking-tight">{product.name}</h1>
+            <h1 className="text-3xl font-bold tracking-tight">
+              {product.name}
+            </h1>
             <div className="flex flex-wrap items-center gap-4">
-              <RatingStars rating={product.avgRating} count={product.reviewCount} />
+              <RatingStars
+                rating={product.avgRating}
+                count={product.reviewCount}
+              />
               <span className="text-sm text-muted-foreground">
                 by{" "}
                 <Link
@@ -167,6 +181,9 @@ export default async function ProductDetailsPage({
           {product.description}
         </p>
       </section>
+      <div className="mt-12">
+        <ReviewsSection productId={product._id} />
+      </div>
     </div>
   );
 }
