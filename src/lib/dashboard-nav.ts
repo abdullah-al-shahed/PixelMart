@@ -3,11 +3,9 @@ import {
   Boxes,
   CreditCard,
   LayoutDashboard,
-  MessageSquare,
   Package,
   PlusCircle,
   Receipt,
-  ReceiptText,
   ShoppingBag,
   Star,
   Store,
@@ -62,14 +60,5 @@ export const dashboardNav: Record<Role, NavItem[]> = {
     { label: "Orders", href: "/dashboard/admin/orders", icon: Receipt },
     { label: "Payments", href: "/dashboard/admin/payments", icon: CreditCard },
     { label: "Reviews", href: "/dashboard/admin/reviews", icon: Star },
-    { href: "/dashboard/admin/users", label: "Users", icon: Users },
-    { href: "/dashboard/admin/orders", label: "Orders", icon: ReceiptText },
-    { href: "/dashboard/admin/payments", label: "Payments", icon: CreditCard },
-    { href: "/dashboard/admin/categories", label: "Categories", icon: Tags },
-    { href: "/dashboard/admin/reviews", label: "Reviews", icon: MessageSquare },
-
-    { href: "/dashboard/admin/categories", label: "Categories", icon: Tags },
-    { href: "/dashboard/admin/reviews", label: "Reviews", icon: MessageSquare },
-  
   ],
 };
