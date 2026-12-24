@@ -6,6 +6,7 @@ import { HowItWorks } from "@/components/home/how-it-works";
 import { BecomeSellerCta } from "@/components/home/become-seller-cta";
 import { publicGet } from "@/lib/public-api";
 import type { Product } from "@/types/product";
+import { AiRecommend } from "@/components/home/ai-recommend";
 
 export const metadata: Metadata = {
   title: "PixelMart | Digital Assets Marketplace",
@@ -35,6 +36,7 @@ export default async function HomePage() {
         href="/products?sort=popular"
       />
       <WhyChoose />
+      <AiRecommend />
       <HowItWorks />
       <BecomeSellerCta />
     </>
