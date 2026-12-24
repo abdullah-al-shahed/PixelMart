@@ -67,7 +67,7 @@ export function AdminCategoriesView() {
           maxLength={40}
           className={inputCls}
         />
-        <Button type="submit" disabled={adding || !name.trim()}>
+        <Button type="submit" isDisabled={adding || !name.trim()}>
           {adding ? "Adding..." : "Add category"}
         </Button>
       </form>

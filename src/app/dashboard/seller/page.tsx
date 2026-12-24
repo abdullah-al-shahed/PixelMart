@@ -1,10 +1,13 @@
-export default function Page() {
+import type { Metadata } from "next";
+import { SellerOverviewView } from "@/components/seller/seller-overview-view";
+
+export const metadata: Metadata = { title: "Seller Overview | PixelMart" };
+
+export default function SellerOverviewPage() {
   return (
-    <div className="rounded-xl border border-border bg-card p-6">
-      <h2 className="text-xl font-semibold">Welcome back</h2>
-      <p className="mt-1 text-muted-foreground">
-        Your overview statistics will appear here.
-      </p>
+    <div className="space-y-6">
+      <h1 className="text-2xl font-bold tracking-tight">Overview</h1>
+      <SellerOverviewView />
     </div>
   );
 }
