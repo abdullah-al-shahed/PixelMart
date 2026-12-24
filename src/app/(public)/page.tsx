@@ -29,6 +29,7 @@ export default async function HomePage() {
         products={featured.data}
         href="/products"
       />
+      <AiRecommend />
       <ProductSection
         title="Trending now"
         subtitle="What buyers are downloading the most."
@@ -36,7 +37,7 @@ export default async function HomePage() {
         href="/products?sort=popular"
       />
       <WhyChoose />
-      <AiRecommend />
+      
       <HowItWorks />
       <BecomeSellerCta />
     </>

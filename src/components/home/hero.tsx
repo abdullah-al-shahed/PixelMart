@@ -9,17 +9,48 @@ import {
   Image as ImageIcon,
   LayoutTemplate,
   Presentation,
+  Sparkles,
 } from "lucide-react";
 import { SearchBox } from "@/components/shared/search-box";
 import { linkOutline, linkPrimary } from "@/lib/button-styles";
 
 const assets = [
-  { label: "Website Templates", slug: "website-templates", icon: Globe, tone: "bg-chart-1/10 text-chart-1" },
-  { label: "UI Kits", slug: "ui-kits", icon: LayoutTemplate, tone: "bg-chart-2/15 text-chart-2" },
-  { label: "Source Code", slug: "source-code", icon: Code2, tone: "bg-chart-5/15 text-chart-5" },
-  { label: "Graphics", slug: "graphics", icon: ImageIcon, tone: "bg-chart-3/15 text-chart-3" },
-  { label: "E-books", slug: "e-books", icon: BookOpen, tone: "bg-chart-4/20 text-chart-4" },
-  { label: "Presentations", slug: "presentation-templates", icon: Presentation, tone: "bg-chart-1/10 text-chart-1" },
+  {
+    label: "Website Templates",
+    slug: "website-templates",
+    icon: Globe,
+    tone: "bg-chart-1/10 text-chart-1",
+  },
+  {
+    label: "UI Kits",
+    slug: "ui-kits",
+    icon: LayoutTemplate,
+    tone: "bg-chart-2/15 text-chart-2",
+  },
+  {
+    label: "Source Code",
+    slug: "source-code",
+    icon: Code2,
+    tone: "bg-chart-5/15 text-chart-5",
+  },
+  {
+    label: "Graphics",
+    slug: "graphics",
+    icon: ImageIcon,
+    tone: "bg-chart-3/15 text-chart-3",
+  },
+  {
+    label: "E-books",
+    slug: "e-books",
+    icon: BookOpen,
+    tone: "bg-chart-4/20 text-chart-4",
+  },
+  {
+    label: "Presentations",
+    slug: "presentation-templates",
+    icon: Presentation,
+    tone: "bg-chart-1/10 text-chart-1",
+  },
 ];
 
 export function Hero() {
@@ -54,6 +85,13 @@ export function Hero() {
           </p>
 
           <SearchBox className="max-w-xl" />
+          <a
+            href="#ai-recommend"
+            className="mt-4 inline-flex items-center gap-1.5 text-base font-medium text-primary hover:underline"
+          >
+            <Sparkles className="size-4" />
+            Not sure what to buy? Ask our AI assistant
+          </a>
 
           <div className="flex flex-wrap gap-3">
             <Link href="/products" className={linkPrimary}>
