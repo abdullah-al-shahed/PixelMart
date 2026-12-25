@@ -14,6 +14,7 @@ export interface SaleRow {
   amount: number;
   commission: number;
   net: number;
+  quantity: number;
 }
 
 export interface SellerReview {
