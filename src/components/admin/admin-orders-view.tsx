@@ -26,7 +26,9 @@ export function AdminOrdersView() {
   if (q) params.set("search", q);
   if (status) params.set("status", status);
 
-  const { data, error, reload } = useApi<Paged<Order>>(`/admin/orders?${params}`);
+  const { data, error, reload } = useApi<Paged<Order>>(
+    `/admin/orders?${params}`,
+  );
 
   return (
     <div className="space-y-4">
@@ -35,14 +37,20 @@ export function AdminOrdersView() {
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <input
             value={search}
-            onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
             placeholder="Order ID, buyer name or email"
             className={`${selectCls} w-full pl-9`}
           />
         </div>
         <select
           value={status}
-          onChange={(e) => { setStatus(e.target.value); setPage(1); }}
+          onChange={(e) => {
+            setStatus(e.target.value);
+            setPage(1);
+          }}
           className={selectCls}
           aria-label="Filter by payment status"
         >
@@ -57,7 +65,9 @@ export function AdminOrdersView() {
       {error ? (
         <div className="rounded-xl border border-border bg-card p-8 text-center">
           <p className="text-destructive">{error}</p>
-          <Button className="mt-4" onClick={reload}>Try again</Button>
+          <Button className="mt-4" onClick={reload}>
+            Try again
+          </Button>
         </div>
       ) : !data ? (
         <div className="h-64 animate-pulse rounded-xl bg-muted" />
@@ -74,7 +84,7 @@ export function AdminOrdersView() {
                   <th className="px-4 py-3 font-medium">Order</th>
                   <th className="px-4 py-3 font-medium">Date</th>
                   <th className="px-4 py-3 font-medium">Buyer</th>
-                  <th className="px-4 py-3 font-medium">Items</th>
+                  <th className="px-4 py-3 font-medium">Products</th>
                   <th className="px-4 py-3 font-medium">Total</th>
                   <th className="px-4 py-3 font-medium">Payment</th>
                   <th className="px-4 py-3 font-medium">Status</th>
@@ -84,18 +94,40 @@ export function AdminOrdersView() {
               <tbody className="divide-y divide-border">
                 {data.data.map((o) => (
                   <tr key={o._id}>
-                    <td className="px-4 py-3 font-medium">#{o._id.slice(-8).toUpperCase()}</td>
-                    <td className="px-4 py-3">{formatDate(o.paidAt ?? o.createdAt)}</td>
+                    <td className="px-4 py-3 font-medium">
+                      #{o._id.slice(-8).toUpperCase()}
+                    </td>
+                    <td className="px-4 py-3">
+                      {formatDate(o.paidAt ?? o.createdAt)}
+                    </td>
                     <td className="px-4 py-3">
                       <p>{o.buyerName}</p>
-                      <p className="text-xs text-muted-foreground">{o.buyerEmail}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {o.buyerEmail}
+                      </p>
                     </td>
-                    <td className="px-4 py-3">{o.items.length}</td>
-                    <td className="px-4 py-3 font-semibold">{formatPrice(o.total)}</td>
-                    <td className="px-4 py-3"><PaymentBadge value={o.paymentStatus} /></td>
-                    <td className="px-4 py-3"><PaymentBadge value={o.orderStatus} /></td>
+                    <td className="max-w-56 px-4 py-3">
+                      <p className="line-clamp-1">{o.items[0]?.name ?? "-"}</p>
+                      {o.items.length > 1 && (
+                        <p className="text-xs text-muted-foreground">
+                          +{o.items.length - 1} more
+                        </p>
+                      )}
+                    </td>
+                    <td className="px-4 py-3 font-semibold">
+                      {formatPrice(o.total)}
+                    </td>
+                    <td className="px-4 py-3">
+                      <PaymentBadge value={o.paymentStatus} />
+                    </td>
+                    <td className="px-4 py-3">
+                      <PaymentBadge value={o.orderStatus} />
+                    </td>
                     <td className="px-4 py-3 text-right">
-                      <Link href={`/dashboard/admin/orders/${o._id}`} className={linkOutlineSm}>
+                      <Link
+                        href={`/dashboard/admin/orders/${o._id}`}
+                        className={linkOutlineSm}
+                      >
                         View
                       </Link>
                     </td>
