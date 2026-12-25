@@ -17,3 +17,9 @@ export interface SellerProduct extends Product {
   fileKey: string;
   rejectionReason?: string;
 }
+export type FeaturedSeller = {
+  id: string;
+  displayName: string;
+  image?: string | null;
+  productCount: number;
+};
