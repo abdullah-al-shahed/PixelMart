@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { BarChart } from "@/components/dashboard/bar-chart";
 import type { SellerStats } from "@/types/seller-stats";
+import { SellerHighlights } from "@/components/seller/seller-highlights";
 
 export function SellerOverviewView() {
   const { data, error, reload } = useApi<{ data: SellerStats }>("/seller/stats");
@@ -52,6 +53,7 @@ export function SellerOverviewView() {
           icon={<Hourglass className="size-5" />}
           hint={`${products.rejected} rejected`}
         />
+        <SellerHighlights />
       </div>
 
       <div className="rounded-xl border border-border bg-card p-5">

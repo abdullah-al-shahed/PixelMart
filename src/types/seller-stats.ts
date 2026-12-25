@@ -25,3 +25,14 @@ export interface SellerReview {
   comment: string;
   createdAt: string;
 }
+export type SellerHighlights = {
+  avgRating: number;
+  reviewCount: number;
+  bestSelling: {
+    id: string;
+    name: string;
+    thumbnail: string | null;
+    totalSales: number;
+    price: number;
+  }[];
+};
