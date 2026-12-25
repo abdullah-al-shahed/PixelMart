@@ -29,7 +29,9 @@ export function AdminPaymentsView() {
   if (q) params.set("search", q);
   if (status) params.set("status", status);
 
-  const { data, error, reload } = useApi<PaymentsResponse>(`/admin/payments?${params}`);
+  const { data, error, reload } = useApi<PaymentsResponse>(
+    `/admin/payments?${params}`,
+  );
 
   return (
     <div className="space-y-4">
@@ -38,20 +40,28 @@ export function AdminPaymentsView() {
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <input
             value={search}
-            onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
             placeholder="Search by transaction ID"
             className={`${selectCls} w-full pl-9`}
           />
         </div>
         <select
           value={status}
-          onChange={(e) => { setStatus(e.target.value); setPage(1); }}
+          onChange={(e) => {
+            setStatus(e.target.value);
+            setPage(1);
+          }}
           className={selectCls}
           aria-label="Filter by status"
         >
           <option value="">All statuses</option>
           {(data?.statuses ?? []).map((s) => (
-            <option key={s} value={s} className="capitalize">{s}</option>
+            <option key={s} value={s} className="capitalize">
+              {s}
+            </option>
           ))}
         </select>
       </div>
@@ -59,7 +69,9 @@ export function AdminPaymentsView() {
       {error ? (
         <div className="rounded-xl border border-border bg-card p-8 text-center">
           <p className="text-destructive">{error}</p>
-          <Button className="mt-4" onClick={reload}>Try again</Button>
+          <Button className="mt-4" onClick={reload}>
+            Try again
+          </Button>
         </div>
       ) : !data ? (
         <div className="h-64 animate-pulse rounded-xl bg-muted" />
@@ -77,8 +89,9 @@ export function AdminPaymentsView() {
                   <th className="px-4 py-3 font-medium">Order</th>
                   <th className="px-4 py-3 font-medium">Buyer</th>
                   <th className="px-4 py-3 font-medium">Amount</th>
+                  <th className="px-4 py-3 font-medium">Gateway</th>
                   <th className="px-4 py-3 font-medium">Status</th>
-                  <th className="px-4 py-3 font-medium">Date</th>
+                  <th className="px-4 py-3 font-medium">Validation Date</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -88,17 +101,26 @@ export function AdminPaymentsView() {
                       {p.transactionId ?? "-"}
                     </td>
                     <td className="px-4 py-3">
-                      {p.orderId ? `#${String(p.orderId).slice(-8).toUpperCase()}` : "-"}
+                      {p.orderId
+                        ? `#${String(p.orderId).slice(-8).toUpperCase()}`
+                        : "-"}
                     </td>
                     <td className="px-4 py-3">{p.buyerEmail ?? "-"}</td>
                     <td className="px-4 py-3 font-semibold">
                       {p.amount !== undefined ? formatPrice(p.amount) : "-"}
                     </td>
+                    <td className="px-4 py-3 capitalize">{p.gateway ?? "-"}</td>
                     <td className="px-4 py-3">
                       {p.status ? <PaymentBadge value={p.status} /> : "-"}
                     </td>
                     <td className="px-4 py-3">
-                      {p.paidAt ?? p.createdAt ? formatDate((p.paidAt ?? p.createdAt) as string) : "-"}
+                      {(p.validatedAt ?? p.paidAt ?? p.createdAt)
+                        ? formatDate(
+                            (p.validatedAt ??
+                              p.paidAt ??
+                              p.createdAt) as string,
+                          )
+                        : "-"}
                     </td>
                   </tr>
                 ))}
