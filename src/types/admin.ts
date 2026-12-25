@@ -53,3 +53,7 @@ export interface AdminReview {
   removedReason?: string;
   createdAt: string;
 }
+export type AdminCharts = {
+  registrations: { month: string; count: number }[];
+  categories: { name: string; count: number }[];
+};

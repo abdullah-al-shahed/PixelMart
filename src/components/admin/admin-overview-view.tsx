@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { BarChart } from "@/components/dashboard/bar-chart";
 import type { AdminStats } from "@/types/admin";
+import { AdminCharts } from "@/components/admin/admin-charts";
 
 export function AdminOverviewView() {
   const { data, error, reload } = useApi<{ data: AdminStats }>("/admin/stats");
@@ -115,6 +116,7 @@ export function AdminOverviewView() {
           )}
         </div>
       </div>
+      <AdminCharts />
     </div>
   );
 }
