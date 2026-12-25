@@ -23,3 +23,14 @@ export type FeaturedSeller = {
   image?: string | null;
   productCount: number;
 };
+
+export type SellerPublicProfile = {
+  id: string;
+  displayName: string;
+  bio: string | null;
+  image: string | null;
+  joinedAt: string | null;
+  productCount: number;
+  totalSales: number;
+  products: Product[];
+};

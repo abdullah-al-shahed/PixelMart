@@ -8,6 +8,7 @@ import { publicGet } from "@/lib/public-api";
 import type { Product } from "@/types/product";
 import { AiRecommend } from "@/components/home/ai-recommend";
 import { FeaturedCreators } from "@/components/home/featured-creators";
+import { CustomerReviews } from "@/components/home/customer-reviews";
 
 export const metadata: Metadata = {
   title: "PixelMart | Digital Assets Marketplace",
@@ -32,6 +33,7 @@ export default async function HomePage() {
       />
       <AiRecommend />
       <FeaturedCreators />
+      <CustomerReviews />
       <ProductSection
         title="Trending now"
         subtitle="What buyers are downloading the most."

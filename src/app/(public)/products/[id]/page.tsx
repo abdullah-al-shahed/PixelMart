@@ -111,7 +111,7 @@ export default async function ProductDetailsPage({
                 by{" "}
                 <Link
                   href={`/sellers/${product.sellerId}`}
-                  className="font-medium text-foreground hover:text-primary hover:underline"
+                  className="font-medium text-foreground hover:text-primary"
                 >
                   {product.sellerName}
                 </Link>
