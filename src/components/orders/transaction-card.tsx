@@ -20,7 +20,9 @@ export function TransactionCard({ payment }: { payment: PaymentInfo | null }) {
           </div>
           <div className="flex justify-between">
             <dt className="text-muted-foreground">Status</dt>
-            <dd>{payment.status ? <PaymentBadge value={payment.status} /> : "-"}</dd>
+            <dd>
+              {payment.status ? <PaymentBadge value={payment.status} /> : "-"}
+            </dd>
           </div>
           {payment.amount !== undefined && (
             <div className="flex justify-between">
@@ -28,16 +30,22 @@ export function TransactionCard({ payment }: { payment: PaymentInfo | null }) {
               <dd className="font-semibold">{formatPrice(payment.amount)}</dd>
             </div>
           )}
-          {payment.method && (
+          {payment.gateway && (
             <div className="flex justify-between">
-              <dt className="text-muted-foreground">Method</dt>
-              <dd className="capitalize">{payment.method}</dd>
+              <dt className="text-muted-foreground">Gateway</dt>
+              <dd className="capitalize">{payment.gateway}</dd>
             </div>
           )}
-          {(payment.paidAt ?? payment.createdAt) && (
+          {(payment.validatedAt ?? payment.paidAt ?? payment.createdAt) && (
             <div className="flex justify-between">
-              <dt className="text-muted-foreground">Date</dt>
-              <dd>{formatDate((payment.paidAt ?? payment.createdAt) as string)}</dd>
+              <dt className="text-muted-foreground">Validated</dt>
+              <dd>
+                {formatDate(
+                  (payment.validatedAt ??
+                    payment.paidAt ??
+                    payment.createdAt) as string,
+                )}
+              </dd>
             </div>
           )}
         </dl>

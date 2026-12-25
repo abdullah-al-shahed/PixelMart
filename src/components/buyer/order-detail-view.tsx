@@ -13,8 +13,9 @@ import { TransactionCard } from "@/components/orders/transaction-card";
 import type { PaymentInfo } from "@/types/admin";
 
 export function OrderDetailView({ id }: { id: string }) {
-  const { data, error, reload } = useApi<{ data: Order }>(`/orders/${id}`);
-  const payment = useApi<{ data: PaymentInfo | null }>(`/orders/${id}/payment`);
+  const { data, error, reload } = useApi<{
+    data: { order: Order; payment: PaymentInfo | null };
+  }>(`/orders/${id}`);
 
   if (error) {
     return (
@@ -28,7 +29,8 @@ export function OrderDetailView({ id }: { id: string }) {
   }
   if (!data) return <div className="h-64 animate-pulse rounded-xl bg-muted" />;
 
-  const order = data.data;
+  const order = data.data.order;
+  const payment = data.data.payment ?? null;
   const paid = order.paymentStatus === "paid";
 
   return (
@@ -36,7 +38,7 @@ export function OrderDetailView({ id }: { id: string }) {
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card p-4 text-sm">
           <span className="font-semibold">
-            Order #{order._id.slice(-8).toUpperCase()}
+            Order #{id.slice(-8).toUpperCase()}
           </span>
           <PaymentBadge value={order.paymentStatus} />
           <PaymentBadge value={order.orderStatus} />
@@ -73,10 +75,7 @@ export function OrderDetailView({ id }: { id: string }) {
                   {formatPrice(item.finalPrice)}
                 </span>
                 {paid && (
-                  <DownloadButton
-                    orderId={order._id}
-                    productId={item.productId}
-                  />
+                  <DownloadButton orderId={id} productId={item.productId} />
                 )}
               </div>
             </div>
@@ -99,7 +98,7 @@ export function OrderDetailView({ id }: { id: string }) {
             total: order.total,
           }}
         />
-        <TransactionCard payment={payment.data?.data ?? null} />
+        <TransactionCard payment={payment} />
       </div>
     </div>
   );

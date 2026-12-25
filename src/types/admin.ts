@@ -29,6 +29,8 @@ export interface PaymentInfo {
   buyerEmail?: string;
   paidAt?: string;
   createdAt?: string;
+  gateway?: string;
+  validatedAt?: string;
 }
 export interface AdminStats {
   users: { total: number; buyer: number; seller: number; admin: number };
