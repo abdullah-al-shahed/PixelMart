@@ -28,17 +28,18 @@ export function FeaturedCreators() {
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+      <div className="flex flex-wrap justify-center gap-4">
         {loading
           ? Array.from({ length: 6 }).map((_, i) => (
               <div
                 key={i}
-                className="h-44 animate-pulse rounded-xl border bg-muted"
+                className="h-44 w-44 animate-pulse rounded-xl border bg-muted"
               />
             ))
           : sellers.map((s, i) => (
               <motion.div
                 key={s.id}
+                className="w-44 sm:w-48"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
