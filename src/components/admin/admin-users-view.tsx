@@ -12,6 +12,8 @@ import { Button } from "@/components/ui/button";
 import { PaymentBadge } from "@/components/buyer/payment-badge";
 import { AdminPager } from "@/components/admin/admin-pager";
 import type { AdminUser, Paged } from "@/types/admin";
+import Link from "next/link";
+import { linkOutlineSm } from "@/lib/button-styles";
 
 const selectCls =
   "h-10 rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -31,16 +33,24 @@ export function AdminUsersView() {
   if (role) params.set("role", role);
   if (status) params.set("status", status);
 
-  const { data, error, reload } = useApi<Paged<AdminUser>>(`/admin/users?${params}`);
+  const { data, error, reload } = useApi<Paged<AdminUser>>(
+    `/admin/users?${params}`,
+  );
 
-  const update = async (user: AdminUser, patch: { role?: string; status?: string }) => {
-    if (patch.status === "blocked" && !window.confirm(`Block ${user.email}?`)) return;
+  const update = async (
+    user: AdminUser,
+    patch: { role?: string; status?: string },
+  ) => {
+    if (patch.status === "blocked" && !window.confirm(`Block ${user.email}?`))
+      return;
     try {
       await api(`/admin/users/${user._id}`, { method: "PATCH", body: patch });
       toast.success("User updated");
       reload();
     } catch (err) {
-      toast.error(err instanceof ApiClientError ? err.message : "Update failed");
+      toast.error(
+        err instanceof ApiClientError ? err.message : "Update failed",
+      );
     }
   };
 
@@ -61,7 +71,10 @@ export function AdminUsersView() {
         </div>
         <select
           value={role}
-          onChange={(e) => { setRole(e.target.value); setPage(1); }}
+          onChange={(e) => {
+            setRole(e.target.value);
+            setPage(1);
+          }}
           className={selectCls}
           aria-label="Filter by role"
         >
@@ -72,7 +85,10 @@ export function AdminUsersView() {
         </select>
         <select
           value={status}
-          onChange={(e) => { setStatus(e.target.value); setPage(1); }}
+          onChange={(e) => {
+            setStatus(e.target.value);
+            setPage(1);
+          }}
           className={selectCls}
           aria-label="Filter by status"
         >
@@ -85,7 +101,9 @@ export function AdminUsersView() {
       {error ? (
         <div className="rounded-xl border border-border bg-card p-8 text-center">
           <p className="text-destructive">{error}</p>
-          <Button className="mt-4" onClick={reload}>Try again</Button>
+          <Button className="mt-4" onClick={reload}>
+            Try again
+          </Button>
         </div>
       ) : !data ? (
         <div className="h-64 animate-pulse rounded-xl bg-muted" />
@@ -114,9 +132,16 @@ export function AdminUsersView() {
                     <tr key={u._id}>
                       <td className="px-4 py-3">
                         <p className="font-medium">
-                          {u.name} {isMe && <span className="text-xs text-muted-foreground">(you)</span>}
+                          {u.name}{" "}
+                          {isMe && (
+                            <span className="text-xs text-muted-foreground">
+                              (you)
+                            </span>
+                          )}
                         </p>
-                        <p className="text-xs text-muted-foreground">{u.email}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {u.email}
+                        </p>
                       </td>
                       <td className="px-4 py-3">
                         <select
@@ -134,16 +159,30 @@ export function AdminUsersView() {
                       <td className="px-4 py-3">
                         <PaymentBadge value={blocked ? "blocked" : "active"} />
                       </td>
-                      <td className="px-4 py-3">{u.createdAt ? formatDate(u.createdAt) : "-"}</td>
-                      <td className="px-4 py-3 text-right">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          isDisabled={isMe}
-                          onClick={() => update(u, { status: blocked ? "active" : "blocked" })}
-                        >
-                          {blocked ? "Unblock" : "Block"}
-                        </Button>
+                      <td className="px-4 py-3">
+                        {u.createdAt ? formatDate(u.createdAt) : "-"}
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex justify-end gap-2">
+                          <Link
+                            href={`/dashboard/admin/users/${u._id}`}
+                            className={linkOutlineSm}
+                          >
+                            View Details
+                          </Link>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            isDisabled={isMe}
+                            onClick={() =>
+                              update(u, {
+                                status: blocked ? "active" : "blocked",
+                              })
+                            }
+                          >
+                            {blocked ? "Unblock" : "Block"}
+                          </Button>
+                        </div>
                       </td>
                     </tr>
                   );

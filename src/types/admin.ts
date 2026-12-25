@@ -57,3 +57,23 @@ export type AdminCharts = {
   registrations: { month: string; count: number }[];
   categories: { name: string; count: number }[];
 };
+
+export type AdminUserDetail = {
+  user: {
+    _id: string;
+    name: string;
+    email: string;
+    role: string;
+    status?: string;
+    image?: string | null;
+    createdAt?: string;
+    sellerProfile?: { displayName?: string; bio?: string };
+  };
+  stats: {
+    orders: number;
+    paidOrders: number;
+    totalSpent: number;
+    products: number;
+    reviews: number;
+  };
+};
