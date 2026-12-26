@@ -19,7 +19,7 @@ export function SellerProfileView({ id }: { id: string }) {
           This seller does not exist or is no longer available.
         </p>
         <Link
-          href="/explore"
+          href="/products"
           className="mt-4 inline-block text-sm text-primary hover:underline"
         >
           Browse products
