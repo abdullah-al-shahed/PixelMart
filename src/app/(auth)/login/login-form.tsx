@@ -21,6 +21,7 @@ import {
 export function LoginForm({ redirectTo }: { redirectTo: string }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const target = redirectTo === "/" ? "/dashboard" : redirectTo;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -43,7 +44,7 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
     }
 
     toast.success("Logged in successfully");
-    router.push(redirectTo);
+    router.push(target);
     router.refresh();
   };
 
@@ -74,7 +75,7 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
             or continue with
             <span className="h-px flex-1 bg-border" />
           </div>
-          <GoogleButton callbackURL={redirectTo} />
+          <GoogleButton callbackURL={target} />
 
           <p className="mt-4 text-center text-sm text-muted-foreground">
             New to PixelMart?{" "}

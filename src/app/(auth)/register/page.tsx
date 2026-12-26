@@ -67,7 +67,7 @@ export default function RegisterPage() {
     }
 
     toast.success("Account created successfully");
-    router.push("/");
+    router.push("/dashboard");
     router.refresh();
   };
 
